@@ -1,0 +1,84 @@
+[
+  {
+    "file": "hr/employee-handbook.md",
+    "title": "Employee Handbook",
+    "slug": "employee-handbook",
+    "category": "handbook",
+    "visibility": "company",
+    "ownerTeam": "hr",
+    "sharedWith": [],
+    "effectiveDate": "2026-01-01"
+  },
+  {
+    "file": "hr/hr-payroll-procedures.docx",
+    "title": "HR Payroll Procedures",
+    "slug": "hr-payroll-procedures",
+    "category": "policy",
+    "visibility": "restricted",
+    "ownerTeam": "hr",
+    "sharedWith": [],
+    "effectiveDate": "2026-02-01"
+  },
+  {
+    "file": "hr/executive-compensation-policy.pdf",
+    "title": "Executive Compensation Policy",
+    "slug": "executive-compensation-policy",
+    "category": "policy",
+    "visibility": "restricted",
+    "ownerTeam": "hr",
+    "sharedWith": [
+      "finance"
+    ],
+    "effectiveDate": "2026-03-01"
+  },
+  {
+    "file": "finance/finance-expense-policy.txt",
+    "title": "Travel and Expense Policy",
+    "slug": "expense-policy",
+    "category": "finance",
+    "visibility": "company",
+    "ownerTeam": "finance",
+    "sharedWith": [],
+    "effectiveDate": "2026-01-15"
+  },
+  {
+    "file": "finance/finance-budget-guidelines.pdf",
+    "title": "Confidential Budget Guidelines",
+    "slug": "budget-guidelines",
+    "category": "finance",
+    "visibility": "restricted",
+    "ownerTeam": "finance",
+    "sharedWith": [],
+    "effectiveDate": "2026-01-01"
+  },
+  {
+    "file": "engineering/engineering-incident-runbook.md",
+    "title": "Production Incident Runbook",
+    "slug": "incident-runbook",
+    "category": "runbook",
+    "visibility": "restricted",
+    "ownerTeam": "engineering",
+    "sharedWith": [],
+    "effectiveDate": "2026-02-15"
+  },
+  {
+    "file": "engineering/engineering-secure-coding-standard.docx",
+    "title": "Secure Coding Standard",
+    "slug": "secure-coding-standard",
+    "category": "policy",
+    "visibility": "company",
+    "ownerTeam": "engineering",
+    "sharedWith": [],
+    "effectiveDate": "2026-03-15"
+  },
+  {
+    "file": "engineering/engineering-oncall-handbook.txt",
+    "title": "On-call Handbook",
+    "slug": "oncall-handbook",
+    "category": "handbook",
+    "visibility": "restricted",
+    "ownerTeam": "engineering",
+    "sharedWith": [],
+    "effectiveDate": "2026-02-01"
+  }
+]

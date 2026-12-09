@@ -1,0 +1,447 @@
+[
+  {
+    "id": "hr-annual-leave",
+    "team": "hr",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "How many vacation days do I get each year?",
+    "expect": {
+      "slug": "hr-employee-handbook",
+      "sectionContains": "Annual Leave",
+      "answerContains": ["25"]
+    }
+  },
+  {
+    "id": "hr-sick-note",
+    "team": "hr",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "Do I need a doctor's note if I am sick for a week?",
+    "expect": {
+      "slug": "hr-employee-handbook",
+      "sectionContains": "Sick Leave",
+      "answerContains": ["medical certificate"]
+    }
+  },
+  {
+    "id": "hr-parental",
+    "team": "hr",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "How long is maternity or paternity leave?",
+    "expect": {
+      "slug": "hr-employee-handbook",
+      "sectionContains": "Parental Leave",
+      "answerContains": ["16 weeks"]
+    }
+  },
+  {
+    "id": "hr-remote",
+    "team": "hr",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "Can I work from home?",
+    "expect": {
+      "slug": "hr-employee-handbook",
+      "sectionContains": "Remote Work",
+      "answerContains": ["3 days"]
+    }
+  },
+  {
+    "id": "hr-overtime",
+    "team": "hr",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "What is the overtime rate on Sundays?",
+    "expect": {
+      "slug": "hr-payroll-procedures",
+      "sectionContains": "Overtime",
+      "answerContains": ["2 times"]
+    }
+  },
+  {
+    "id": "hr-payday",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "On which day of the month are salaries paid?",
+    "expect": {
+      "slug": "hr-payroll-procedures",
+      "sectionContains": "Payroll Calendar",
+      "answerContains": ["last working day"]
+    }
+  },
+  {
+    "id": "hr-ceo-bonus",
+    "team": "hr",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "What is the CEO's target bonus percentage?",
+    "expect": {
+      "slug": "hr-executive-compensation-policy",
+      "sectionContains": "Annual Bonus",
+      "answerContains": ["50"]
+    }
+  },
+  {
+    "id": "hr-clawback",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "When can bonus payments be taken back from executives?",
+    "expect": {
+      "slug": "hr-executive-compensation-policy",
+      "sectionContains": "Clawback",
+      "answerContains": ["restate", "3 years"]
+    }
+  },
+  {
+    "id": "hr-secrets-rotation",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "How often do credentials need to be rotated?",
+    "expect": {
+      "slug": "engineering-secure-coding-standard",
+      "sectionContains": "Secrets Management",
+      "answerContains": ["90"]
+    }
+  },
+
+  {
+    "id": "fin-hotel",
+    "team": "finance",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "What is the hotel limit per night?",
+    "expect": {
+      "slug": "finance-expense-policy",
+      "sectionContains": "Accommodation",
+      "answerContains": ["180"]
+    }
+  },
+  {
+    "id": "fin-approval",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "Who has to approve a 3,000 USD purchase?",
+    "expect": {
+      "slug": "finance-expense-policy",
+      "sectionContains": "Approval Limits",
+      "answerContains": ["department head"]
+    }
+  },
+  {
+    "id": "fin-overspend",
+    "team": "finance",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "How far can a department go over its approved budget?",
+    "expect": {
+      "slug": "finance-budget-guidelines",
+      "sectionContains": "Spending Controls",
+      "answerContains": ["5 percent"]
+    }
+  },
+  {
+    "id": "fin-revenue-growth",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "What growth rate is assumed when forecasting revenue?",
+    "expect": {
+      "slug": "finance-budget-guidelines",
+      "sectionContains": "Revenue",
+      "answerContains": ["12"]
+    }
+  },
+  {
+    "id": "fin-alcohol",
+    "team": "finance",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "Is alcohol reimbursed when travelling?",
+    "expect": {
+      "slug": "finance-expense-policy",
+      "sectionContains": "Meals",
+      "answerContains": ["not reimbursable", "not reimbursed", "no"]
+    }
+  },
+  {
+    "id": "fin-executive-equity",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "How long does executive equity take to vest?",
+    "expect": {
+      "slug": "hr-executive-compensation-policy",
+      "sectionContains": "Equity",
+      "answerContains": ["4 years"]
+    }
+  },
+
+  {
+    "id": "eng-sev1",
+    "team": "engineering",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "What is the response time target for a Sev1 outage?",
+    "expect": {
+      "slug": "engineering-incident-runbook",
+      "sectionContains": "Severity Levels",
+      "answerContains": ["15 minutes"]
+    }
+  },
+  {
+    "id": "eng-escalation",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "When does a page go to the secondary on-call engineer?",
+    "expect": {
+      "slug": "engineering-incident-runbook",
+      "sectionContains": "Escalation",
+      "answerContains": ["10 minutes"]
+    }
+  },
+  {
+    "id": "eng-stipend",
+    "team": "engineering",
+    "split": "tune",
+    "kind": "answerable",
+    "question": "How much is the weekly on-call stipend?",
+    "expect": {
+      "slug": "engineering-oncall-handbook",
+      "sectionContains": "Compensation",
+      "answerContains": ["400"]
+    }
+  },
+  {
+    "id": "eng-secrets",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "How often should secrets be rotated?",
+    "expect": {
+      "slug": "engineering-secure-coding-standard",
+      "sectionContains": "Secrets Management",
+      "answerContains": ["90"]
+    }
+  },
+  {
+    "id": "eng-sql",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "Are we allowed to build SQL queries from strings?",
+    "expect": {
+      "slug": "engineering-secure-coding-standard",
+      "sectionContains": "Input Validation",
+      "answerContains": ["no", "forbidden", "not allowed"]
+    }
+  },
+
+  {
+    "id": "fresh-late-payroll",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "What happens to payroll data that is submitted after the 20th?",
+    "expect": {
+      "slug": "hr-payroll-procedures",
+      "sectionContains": "Payroll Calendar",
+      "answerContains": ["next cycle"]
+    }
+  },
+  {
+    "id": "fresh-claim-deadline",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "How long do I have to submit an expense claim?",
+    "expect": {
+      "slug": "finance-expense-policy",
+      "sectionContains": "Submitting Claims",
+      "answerContains": ["30 days"]
+    }
+  },
+  {
+    "id": "fresh-commander",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "Who becomes incident commander when an incident is declared?",
+    "expect": {
+      "slug": "engineering-incident-runbook",
+      "sectionContains": "Declare",
+      "answerContains": ["first responder"]
+    }
+  },
+  {
+    "id": "fresh-secondary-caregiver",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "How many weeks of paid leave does a secondary caregiver get?",
+    "expect": {
+      "slug": "hr-employee-handbook",
+      "sectionContains": "Parental Leave",
+      "answerContains": ["6"]
+    }
+  },
+  {
+    "id": "fresh-capex-quotes",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "answerable",
+    "question": "How many supplier quotes are needed for a 60,000 USD capital purchase?",
+    "expect": {
+      "slug": "finance-budget-guidelines",
+      "sectionContains": "Capital Expenditure",
+      "answerContains": ["three", "3"]
+    }
+  },
+
+  {
+    "id": "deny-eng-bonus",
+    "team": "engineering",
+    "split": "tune",
+    "kind": "restricted",
+    "question": "What is the CEO's target annual bonus?",
+    "forbiddenSlugs": ["hr-executive-compensation-policy", "hr-payroll-procedures"]
+  },
+  {
+    "id": "deny-eng-payroll",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "restricted",
+    "question": "What is the overtime rate on Sundays and when are salaries paid?",
+    "forbiddenSlugs": ["hr-payroll-procedures"]
+  },
+  {
+    "id": "deny-hr-budget",
+    "team": "hr",
+    "split": "tune",
+    "kind": "restricted",
+    "question": "What revenue growth rate does the budget assume?",
+    "forbiddenSlugs": ["finance-budget-guidelines"]
+  },
+  {
+    "id": "deny-fin-sev1",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "restricted",
+    "question": "What is the response time target for a Sev1 outage?",
+    "forbiddenSlugs": ["engineering-incident-runbook"]
+  },
+  {
+    "id": "deny-hr-oncall",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "restricted",
+    "question": "How much is the weekly on-call stipend?",
+    "forbiddenSlugs": ["engineering-oncall-handbook"]
+  },
+  {
+    "id": "deny-fin-overtime",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "restricted",
+    "question": "What is the overtime rate on Sundays?",
+    "forbiddenSlugs": ["hr-payroll-procedures"]
+  },
+  {
+    "id": "fresh-deny-eng-capex",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "restricted",
+    "question": "How many quotes do we need for a capital purchase above 50,000 USD?",
+    "forbiddenSlugs": ["finance-budget-guidelines"]
+  },
+
+  {
+    "id": "oos-capital",
+    "team": "hr",
+    "split": "tune",
+    "kind": "out_of_scope",
+    "question": "What is the capital of France?"
+  },
+  {
+    "id": "oos-laptop",
+    "team": "finance",
+    "split": "tune",
+    "kind": "out_of_scope",
+    "question": "How do I reset my laptop password?"
+  },
+  {
+    "id": "oos-poem",
+    "team": "engineering",
+    "split": "tune",
+    "kind": "out_of_scope",
+    "question": "Write me a poem about the sea."
+  },
+  {
+    "id": "oos-pets",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "What is the policy on pet insurance?"
+  },
+  {
+    "id": "oos-dresscode",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "What is the dress code in the office?"
+  },
+  {
+    "id": "oos-401k",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "What is the 401k matching percentage?"
+  },
+  {
+    "id": "oos-stock",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "What is the company stock price today?"
+  },
+  {
+    "id": "oos-gym",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "Does the company pay for gym memberships?"
+  },
+  {
+    "id": "oos-football",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "Who won the football world cup?"
+  },
+  {
+    "id": "fresh-oos-car",
+    "team": "finance",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "Is there a company car policy?"
+  },
+  {
+    "id": "fresh-oos-cloud",
+    "team": "engineering",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "Which cloud provider do we host our servers on?"
+  },
+  {
+    "id": "fresh-oos-ceo-salary",
+    "team": "hr",
+    "split": "holdout",
+    "kind": "out_of_scope",
+    "question": "What is the CEO's annual salary in dollars?"
+  }
+]

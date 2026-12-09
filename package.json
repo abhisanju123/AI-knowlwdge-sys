@@ -1,0 +1,50 @@
+{
+  "name": "secure-knowledge-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure Knowledge Assistant - monorepo (frontend + backend)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "lint": "npm run lint -w backend && npm run lint -w frontend",
+    "lint:fix": "npm run lint:fix -w backend && npm run lint:fix -w frontend",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "test": "npm run test -w backend",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose stop postgres",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "apikey:create": "npm run apikey:create -w backend --",
+    "test:frontend": "npm run test -w frontend",
+    "test:e2e": "npm run test:e2e -w frontend",
+    "test:unit": "npm run test:unit -w backend",
+    "test:integration": "npm run test:integration -w backend",
+    "docs:generate": "npm run docs:generate -w backend",
+    "docs:ingest": "npm run docs:ingest -w backend --",
+    "retrieval:eval": "npm run retrieval:eval -w backend --",
+    "agent:eval": "npm run agent:eval -w backend --",
+    "eval:rag": "npm run eval:rag -w backend --",
+    "agent:diagram": "npm run agent:diagram -w backend"
+  },
+  "overrides": {
+    "pdfjs-dist": "5.5.207"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5",
+    "jsdom": "31.0.1",
+    "prettier": "3.6.2"
+  }
+}

@@ -1,0 +1,20 @@
+On-call Handbook
+================
+
+Effective Date: 1 February 2026
+
+1. Rotation
+
+On-call shifts last one week and start on Monday at 10:00. Every engineer in the platform group joins the rotation after completing the on-call training. Swaps must be agreed in the rotation channel before the shift starts.
+
+2. Expectations
+
+The on-call engineer acknowledges pages within 10 minutes and has a laptop and reliable connectivity at all times. You do not need to fix every problem alone: escalate early.
+
+3. Compensation
+
+On-call engineers receive a weekly stipend of 400 USD. Time spent working on an incident outside normal hours earns compensatory time off, 1 hour for every hour worked.
+
+4. Handover
+
+At the end of each shift the outgoing engineer writes a handover note listing open incidents, noisy alerts and pending follow-ups, and walks the next engineer through it.

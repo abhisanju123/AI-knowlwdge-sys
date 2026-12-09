@@ -1,0 +1,101 @@
+# NexaKnowledge AI: the full stack.
+#
+#   postgres  PostgreSQL 16 + pgvector (data volume: pgdata)
+#   backend   Express API + LangGraph agent + MCP server (migrates the database on start)
+#   frontend  nginx serving the React app, proxying /api to the backend
+#   ollama    OPTIONAL (profile "ollama"): Ollama in a container. By default the backend uses the
+#             Ollama that runs on your machine (http://host.docker.internal:11434).
+#
+# Quick start (see README.md "Docker" for the whole procedure):
+#   1. copy .env.example to .env and backend/.env.example to backend/.env, then set the secrets
+#   2. docker compose up -d --build
+#   3. docker compose run --rm backend node dist/cli/seed.js          (prints API keys once)
+#   4. open http://localhost:8080
+#
+# Development without containers for the app: `npm run db:up` starts only postgres.
+
+name: secure-knowledge-assistant
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16
+    container_name: ska-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+    ports:
+      # Bound to localhost only: the database is never exposed to the network.
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: nexaknowledge-backend:local
+    container_name: ska-backend
+    restart: unless-stopped
+    # Secrets (API_KEY_PEPPER) and tuning come from backend/.env; it is never copied into the image.
+    env_file:
+      - ./backend/.env
+    environment:
+      # These override backend/.env, which is written for running the API on the host.
+      NODE_ENV: production
+      PORT: '4000'
+      LOG_LEVEL: info
+      # The password must be URL-safe (letters and digits) because it is part of this URL.
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-8080}
+      # nginx is one reverse proxy in front of the API: rate limits see the real client address.
+      TRUST_PROXY_HOPS: '1'
+    extra_hosts:
+      # Lets the container reach Ollama on the host (built in on Docker Desktop, needed on Linux).
+      - 'host.docker.internal:host-gateway'
+    ports:
+      # For REST clients and MCP clients (the browser app goes through nginx instead).
+      - '127.0.0.1:${BACKEND_PORT:-4000}:4000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: nexaknowledge-frontend:local
+    container_name: ska-frontend
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${FRONTEND_PORT:-8080}:8080'
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Optional: `docker compose --profile ollama up -d`, then set OLLAMA_BASE_URL=http://ollama:11434
+  # in .env and pull the models once (README.md "Ollama").
+  ollama:
+    image: ollama/ollama:0.12.6
+    container_name: ska-ollama
+    profiles: ['ollama']
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ['CMD', 'ollama', 'list']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  ollama:

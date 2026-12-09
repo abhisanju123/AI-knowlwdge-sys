@@ -1,0 +1,122 @@
+[
+  {
+    "file": "hr_leave_policy_v1.md",
+    "title": "Leave Policy",
+    "slug": "hr-leave-policy",
+    "category": "policy",
+    "visibility": "restricted",
+    "ownerTeam": "hr",
+    "sharedWith": [],
+    "effectiveDate": "2024-02-01"
+  },
+  {
+    "file": "hr_leave_policy_v2.md",
+    "title": "Leave Policy",
+    "slug": "hr-leave-policy",
+    "category": "policy",
+    "visibility": "restricted",
+    "ownerTeam": "hr",
+    "sharedWith": [],
+    "effectiveDate": "2026-01-15"
+  },
+  {
+    "file": "hr_salary_bands.md",
+    "title": "Salary Bands and Compensation",
+    "slug": "hr-salary-bands",
+    "category": "policy",
+    "visibility": "restricted",
+    "ownerTeam": "hr",
+    "sharedWith": [],
+    "effectiveDate": "2026-03-01"
+  },
+  {
+    "file": "hr_disciplinary_process.md",
+    "title": "Disciplinary Process",
+    "slug": "hr-disciplinary-process",
+    "category": "policy",
+    "visibility": "restricted",
+    "ownerTeam": "hr",
+    "sharedWith": [],
+    "effectiveDate": "2025-06-10"
+  },
+  {
+    "file": "finance_expense_policy.md",
+    "title": "Travel and Expense Policy",
+    "slug": "finance-expense-policy",
+    "category": "finance",
+    "visibility": "restricted",
+    "ownerTeam": "finance",
+    "sharedWith": [],
+    "effectiveDate": "2026-02-01"
+  },
+  {
+    "file": "finance_budget_approval.md",
+    "title": "Budget and Purchase Approval Guideline",
+    "slug": "finance-budget-approval",
+    "category": "finance",
+    "visibility": "restricted",
+    "ownerTeam": "finance",
+    "sharedWith": [],
+    "effectiveDate": "2025-11-20"
+  },
+  {
+    "file": "finance_audit_checklist.md",
+    "title": "Internal Audit Checklist",
+    "slug": "finance-audit-checklist",
+    "category": "finance",
+    "visibility": "restricted",
+    "ownerTeam": "finance",
+    "sharedWith": [],
+    "effectiveDate": "2026-04-05"
+  },
+  {
+    "file": "all_code_of_conduct.md",
+    "title": "Code of Conduct",
+    "slug": "code-of-conduct",
+    "category": "policy",
+    "visibility": "company",
+    "ownerTeam": "general",
+    "sharedWith": [],
+    "effectiveDate": "2026-01-05"
+  },
+  {
+    "file": "all_it_security_handbook.md",
+    "title": "IT Security Handbook",
+    "slug": "it-security-handbook",
+    "category": "handbook",
+    "visibility": "company",
+    "ownerTeam": "general",
+    "sharedWith": [],
+    "effectiveDate": "2026-05-12"
+  },
+  {
+    "file": "all_office_holiday_list.md",
+    "title": "Office Hours and Holiday List 2026",
+    "slug": "office-holiday-list",
+    "category": "other",
+    "visibility": "company",
+    "ownerTeam": "general",
+    "sharedWith": [],
+    "effectiveDate": "2026-01-02"
+  },
+  {
+    "file": "all_incident_runbook.md",
+    "title": "Incident Response Runbook",
+    "slug": "incident-runbook",
+    "category": "runbook",
+    "visibility": "company",
+    "ownerTeam": "general",
+    "sharedWith": [],
+    "effectiveDate": "2026-03-20"
+  },
+  {
+    "file": "employee_handbook.md",
+    "title": "Employee Handbook 2026",
+    "slug": "employee-handbook",
+    "category": "handbook",
+    "visibility": "company",
+    "ownerTeam": "general",
+    "sharedWith": [],
+    "effectiveDate": "2026-01-10"
+  }
+]

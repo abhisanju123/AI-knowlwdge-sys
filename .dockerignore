@@ -1,0 +1,23 @@
+# Keep the build context small and keep secrets out of images.
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+**/*.log
+
+# Real environment files hold secrets; images get their configuration at run time.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Uploaded documents and anything not needed to build
+data/documents
+data/sample-documents
+test-results
+playwright-report
+.git
+.vscode
+.idea
