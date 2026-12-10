@@ -11,15 +11,94 @@ export async function agentMermaid(): Promise<string> {
     chat: { model: 'diagram', complete: never },
     config: { sufficientScore: 0, maxContextSections: 1 },
   });
-  return (await graph.getGraphAsync()).drawMermaid();
+  return readableMermaid((await graph.getGraphAsync()).drawMermaid());
+}
+
+/**
+ * LangGraph's Mermaid puts HTML and non-breaking spaces in labels, and a CSS property in
+ * classDef. Markdown previews then draw nothing. The nodes and edges stay exactly as drawn.
+ */
+function readableMermaid(source: string): string {
+  return source
+    .replace(/<\/?p>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/,line-height:[^;}]+/g, '');
+}
+
+/** The picture checked into docs/agent-graph.svg. Same nodes and edges as the compiled graph. */
+export function renderAgentGraphSvg(): string {
+  const box = (x: number, y: number, w: number, label: string) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="40" rx="8" class="node"/>` +
+    `<text x="${x + w / 2}" y="${y + 21}" text-anchor="middle" dominant-baseline="middle" class="label">${label}</text>`;
+  const tag = (x: number, y: number, label: string) =>
+    `<text x="${x}" y="${y}" class="tag">${label}</text>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 980" role="img" aria-labelledby="title">
+<title id="title">Agent graph</title>
+<style>
+  .node { fill: #2b2b2b; stroke: #8d8d8d; }
+  .label { fill: #f3f3f3; font: 14px ui-sans-serif, Segoe UI, sans-serif; }
+  .edge { fill: none; stroke: #c6c6c6; stroke-width: 1.4; marker-end: url(#arrow); }
+  .dash { stroke-dasharray: 5 4; }
+  .tag { fill: #d0d0d0; font: 12px ui-sans-serif, Segoe UI, sans-serif; }
+  .bg { fill: #1b1b1b; }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c6c6c6"/>
+  </marker>
+</defs>
+<rect width="860" height="980" class="bg"/>
+<ellipse cx="430" cy="36" rx="58" ry="22" class="node"/>
+<text x="430" y="37" text-anchor="middle" dominant-baseline="middle" class="label">__start__</text>
+${box(320, 84, 220, 'receive_question')}
+${box(320, 168, 220, 'route_question')}
+${box(320, 276, 220, 'search_knowledge')}
+${box(320, 392, 220, 'check_content')}
+${box(40, 530, 200, 'generate_answer')}
+${box(320, 530, 220, 'rewrite_query')}
+${box(40, 680, 200, 'validate_citations')}
+${box(320, 680, 220, 'search_again')}
+${box(640, 740, 160, 'refuse')}
+${box(320, 900, 220, 'final_response')}
+<path class="edge" d="M430 58 V84"/>
+<path class="edge" d="M430 124 V168"/>
+<path class="edge dash" d="M430 208 V276"/>
+${tag(444, 248, 'searchable')}
+<path class="edge dash" d="M540 188 C 700 188, 760 300, 720 740"/>
+${tag(736, 360, 'not_a_question')}
+<path class="edge" d="M430 316 V392"/>
+<path class="edge dash" d="M340 412 C 250 430, 160 470, 140 530"/>
+${tag(168, 468, 'sufficient')}
+<path class="edge dash" d="M360 432 C 280 470, 200 490, 150 530"/>
+${tag(250, 500, 'weak_after_rewrite')}
+<path class="edge dash" d="M430 432 V530"/>
+${tag(438, 490, 'insufficient_rewrite_once')}
+<path class="edge dash" d="M500 530 C 560 500, 560 450, 500 412"/>
+${tag(548, 470, 'unchanged')}
+<path class="edge" d="M430 570 V680"/>
+${tag(444, 630, 'rewritten')}
+<path class="edge" d="M500 680 C 590 640, 590 460, 520 412"/>
+<path class="edge dash" d="M540 412 C 620 480, 700 620, 720 740"/>
+${tag(640, 560, 'nothing_found')}
+<path class="edge" d="M140 570 V680"/>
+<path class="edge dash" d="M240 710 C 400 760, 600 760, 640 760"/>
+${tag(400, 742, 'invalid')}
+<path class="edge dash" d="M80 720 C 40 820, 200 930, 320 920"/>
+${tag(70, 840, 'valid')}
+<path class="edge" d="M720 780 C 760 860, 620 940, 540 920"/>
+</svg>
+`;
 }
 
 /** The Markdown document that is checked into docs/agent-graph.md. */
 export async function renderAgentDiagram(): Promise<string> {
   return `# Agent graph
 
-Generated from the compiled LangGraph by \`npm run agent:diagram\`. Do not edit by hand:
+Generated from the compiled LangGraph by \`npm run agent:diagram\`. Do not edit the diagram by hand:
 a test fails when this file differs from the code.
+
+![Agent graph](agent-graph.svg)
 
 \`\`\`mermaid
 ${(await agentMermaid()).trim()}

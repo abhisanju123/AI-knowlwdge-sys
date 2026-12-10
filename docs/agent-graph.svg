@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 980" role="img" aria-labelledby="title">
+<title id="title">Agent graph</title>
+<style>
+  .node { fill: #2b2b2b; stroke: #8d8d8d; }
+  .label { fill: #f3f3f3; font: 14px ui-sans-serif, Segoe UI, sans-serif; }
+  .edge { fill: none; stroke: #c6c6c6; stroke-width: 1.4; marker-end: url(#arrow); }
+  .dash { stroke-dasharray: 5 4; }
+  .tag { fill: #d0d0d0; font: 12px ui-sans-serif, Segoe UI, sans-serif; }
+  .bg { fill: #1b1b1b; }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c6c6c6"/>
+  </marker>
+</defs>
+<rect width="860" height="980" class="bg"/>
+<ellipse cx="430" cy="36" rx="58" ry="22" class="node"/>
+<text x="430" y="37" text-anchor="middle" dominant-baseline="middle" class="label">__start__</text>
+<rect x="320" y="84" width="220" height="40" rx="8" class="node"/><text x="430" y="105" text-anchor="middle" dominant-baseline="middle" class="label">receive_question</text>
+<rect x="320" y="168" width="220" height="40" rx="8" class="node"/><text x="430" y="189" text-anchor="middle" dominant-baseline="middle" class="label">route_question</text>
+<rect x="320" y="276" width="220" height="40" rx="8" class="node"/><text x="430" y="297" text-anchor="middle" dominant-baseline="middle" class="label">search_knowledge</text>
+<rect x="320" y="392" width="220" height="40" rx="8" class="node"/><text x="430" y="413" text-anchor="middle" dominant-baseline="middle" class="label">check_content</text>
+<rect x="40" y="530" width="200" height="40" rx="8" class="node"/><text x="140" y="551" text-anchor="middle" dominant-baseline="middle" class="label">generate_answer</text>
+<rect x="320" y="530" width="220" height="40" rx="8" class="node"/><text x="430" y="551" text-anchor="middle" dominant-baseline="middle" class="label">rewrite_query</text>
+<rect x="40" y="680" width="200" height="40" rx="8" class="node"/><text x="140" y="701" text-anchor="middle" dominant-baseline="middle" class="label">validate_citations</text>
+<rect x="320" y="680" width="220" height="40" rx="8" class="node"/><text x="430" y="701" text-anchor="middle" dominant-baseline="middle" class="label">search_again</text>
+<rect x="640" y="740" width="160" height="40" rx="8" class="node"/><text x="720" y="761" text-anchor="middle" dominant-baseline="middle" class="label">refuse</text>
+<rect x="320" y="900" width="220" height="40" rx="8" class="node"/><text x="430" y="921" text-anchor="middle" dominant-baseline="middle" class="label">final_response</text>
+<path class="edge" d="M430 58 V84"/>
+<path class="edge" d="M430 124 V168"/>
+<path class="edge dash" d="M430 208 V276"/>
+<text x="444" y="248" class="tag">searchable</text>
+<path class="edge dash" d="M540 188 C 700 188, 760 300, 720 740"/>
+<text x="736" y="360" class="tag">not_a_question</text>
+<path class="edge" d="M430 316 V392"/>
+<path class="edge dash" d="M340 412 C 250 430, 160 470, 140 530"/>
+<text x="168" y="468" class="tag">sufficient</text>
+<path class="edge dash" d="M360 432 C 280 470, 200 490, 150 530"/>
+<text x="250" y="500" class="tag">weak_after_rewrite</text>
+<path class="edge dash" d="M430 432 V530"/>
+<text x="438" y="490" class="tag">insufficient_rewrite_once</text>
+<path class="edge dash" d="M500 530 C 560 500, 560 450, 500 412"/>
+<text x="548" y="470" class="tag">unchanged</text>
+<path class="edge" d="M430 570 V680"/>
+<text x="444" y="630" class="tag">rewritten</text>
+<path class="edge" d="M500 680 C 590 640, 590 460, 520 412"/>
+<path class="edge dash" d="M540 412 C 620 480, 700 620, 720 740"/>
+<text x="640" y="560" class="tag">nothing_found</text>
+<path class="edge" d="M140 570 V680"/>
+<path class="edge dash" d="M240 710 C 400 760, 600 760, 640 760"/>
+<text x="400" y="742" class="tag">invalid</text>
+<path class="edge dash" d="M80 720 C 40 820, 200 930, 320 920"/>
+<text x="70" y="840" class="tag">valid</text>
+<path class="edge" d="M720 780 C 760 860, 620 940, 540 920"/>
+</svg>

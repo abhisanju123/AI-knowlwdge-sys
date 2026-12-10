@@ -1,6 +1,29 @@
-# Secure Knowledge Assistant
+# NexaKnowledge AI
 
-Monorepo (npm workspaces): `backend/` (Express + TypeScript) and `frontend/` (React + Vite + Tailwind + shadcn/ui).
+A team-scoped knowledge assistant. Employees sign in with an API key, ask questions about company documents, and get an answer that names the document and section it came from, or exactly "I don't know". HR, Finance and Engineering documents stay inside their teams. Company-wide documents are readable by every signed-in team.
+
+The repository is an npm workspace named `secure-knowledge-assistant`: `backend/` (Express, TypeScript, LangGraph.js) and `frontend/` (React, Vite, Tailwind, shadcn/ui).
+
+## Architecture
+
+The browser and MCP clients never choose a team. The API key is resolved to a principal on the server, and every document read goes through one knowledge service whose SQL only returns rows that team may see.
+
+```mermaid
+flowchart TD
+  browser["React app"] -->|"Bearer API key"| api["Express API"]
+  mcp["MCP client"] -->|"stdio or POST /api/v1/mcp"| api
+  api --> auth["API key becomes a principal"]
+  auth --> knowledge["Knowledge service"]
+  knowledge --> agent["LangGraph agent"]
+  agent --> retrieval["Hybrid retrieval"]
+  agent --> chat["Ollama llama3.2"]
+  retrieval --> embed["Ollama nomic-embed-text"]
+  retrieval --> db[("PostgreSQL and pgvector")]
+  knowledge --> audit["Audit log"]
+  audit --> db
+```
+
+The agent graph is in [Question answering](#question-answering-ai-agent) below. [`docs/agent-graph.md`](docs/agent-graph.md) is the same graph, generated from the compiled LangGraph by `npm run agent:diagram`.
 
 ## Prerequisites
 
@@ -98,15 +121,34 @@ curl -H "Authorization: Bearer $SKA_KEY" -H "Content-Type: application/json" \
      -d '{"question":"How many vacation days do I get?"}' http://localhost:4000/api/v1/ask
 ```
 
-The agent is a [LangGraph.js](https://langchain-ai.github.io/langgraphjs/) state graph (diagram: [`docs/agent-graph.md`](docs/agent-graph.md), generated from the code by `npm run agent:diagram`). It reuses the retrieval pipeline above as its only way to reach documents.
+The agent is a [LangGraph.js](https://langchain-ai.github.io/langgraphjs/) state graph. It reuses the retrieval pipeline above as its only way to reach documents. The citation repair stays inside `generate_answer`, so it does not add a node.
+
+```mermaid
+flowchart TD
+  receive["receive_question"] --> route["route_question"]
+  route -->|"searchable"| search["search_knowledge"]
+  route -->|"not a question"| refuse["refuse"]
+  search --> check["check_content"]
+  check -->|"sufficient"| generate["generate_answer"]
+  check -->|"weak, once"| rewrite["rewrite_query"]
+  check -->|"still weak"| generate
+  check -->|"nothing found"| refuse
+  rewrite -->|"rewritten"| again["search_again"]
+  rewrite -->|"unchanged"| check
+  again --> check
+  generate --> validate["validate_citations"]
+  validate -->|"valid"| final["final_response"]
+  validate -->|"invalid"| refuse
+  refuse --> final
+```
 
 1. **receive_question** cleans the text. 2. **route_question** refuses non-questions (empty, greetings) without searching. 3. **search_knowledge** runs retrieval as the authenticated team. 4. **check_content** judges the result: sufficient (best score ≥ `AGENT_SUFFICIENT_SCORE`), weak, or empty. 5. **rewrite_query** (once, only if not sufficient) asks the model to rephrase the question. 6. **search_again** searches with the rewrite and keeps the better result. 7. **generate_answer** answers from the retrieved sections only. 8. **validate_citations** checks the answer. 9. **refuse** returns "I don't know". 10. **final_response** is the single exit.
 
 Guarantees, and where they are enforced:
 
 - **The model never decides access.** Permissions are applied in SQL inside retrieval, using the team from the API key. The principal is never put in a prompt, and the model only ever sees sections the team may already read.
-- **No unsupported facts.** Before an answer is returned, every citation must point to a section that was actually provided, every quote must appear word-for-word in that section, every `[n]` marker must be cited, and every number in the answer must appear in a cited section. Any failure becomes "I don't know" (there is no retry loop). This cannot prove an answer is _worded_ faithfully; the quotes returned with it let a reader check.
-- **No infinite loops.** At most one rewrite and two searches per question (`MAX_REWRITES = 1` is a constant, not a setting); a recursion limit backs it up. A question costs at most two model calls.
+- **No unsupported facts.** Before an answer is returned, every citation must point to a section that was actually provided, every quote must appear word-for-word in that section, every `[n]` marker must be cited, and every number in the answer must appear in a cited section. A draft that fails those checks gets one repair turn, unless the model already declined. A second failure becomes "I don't know". This cannot prove an answer is _worded_ faithfully; the quotes returned with it let a reader check.
+- **No infinite loops.** At most one rewrite and two searches per question (`MAX_REWRITES = 1` is a constant, not a setting), and at most one citation repair. A recursion limit backs it up. A question costs at most three model calls: a rewrite, an answer, and one repair.
 - **Ollama failures are never "I don't know".** An unreachable or failing model or embedder gives `503`.
 - The refusal reason and the node trace are kept server-side (audit log `agent.question`, question stored only as a hash).
 
@@ -142,6 +184,63 @@ The same knowledge is available to MCP clients (Claude Desktop and others) throu
 
 The Claude Desktop configuration, the execution flow, the tool reference, the security model, the audit trail, a captured demonstration and the limits are in [`docs/mcp-server.md`](docs/mcp-server.md).
 
+## Frontend
+
+`npm run dev` serves the UI at `http://localhost:5173`. Sign in with an API key. The key is kept in `sessionStorage` for the tab. The server, not the page, decides the team and the role.
+
+| Screen | Who | What it does |
+| --- | --- | --- |
+| Login | anyone | Checks the key with `GET /api/v1/auth/me` |
+| Chat | any signed-in user | Asks a question, shows citations, opens the cited section, keeps conversation history |
+| Documents | any signed-in user | Lists documents that team may read, with ingestion status |
+| Upload | admin of the owning team | Uploads PDF, DOCX, TXT or Markdown |
+| Document details | any signed-in user who may read it | Metadata, sections and versions. Update and delete follow the same permission as the API |
+| Users, Teams, Audit logs | admin | Directory, team membership status, and the audit log. The log shows a hash and length of the query, not the raw question or the key |
+| Settings | any signed-in user | Account, theme, and readiness of PostgreSQL and Ollama |
+
+A conversation belongs to the user and team on the key. Opening another key's conversation URL returns the same "not found" as a missing one.
+
+## Docker
+
+`docker compose up -d --build` runs PostgreSQL, the API and the frontend. The API migrates on start. Ollama stays on the host unless you opt into the `ollama` profile.
+
+```bash
+cp .env.example .env
+cp backend/.env.example backend/.env
+# set POSTGRES_PASSWORD and API_KEY_PEPPER in both places, using the same password
+docker compose up -d --build
+docker compose run --rm backend node dist/cli/seed.js
+```
+
+Then open `http://localhost:8080`. The seed command prints API keys once. Ingest documents with `docker compose run --rm backend node dist/cli/ingestDocuments.js --dir /app/data/company-docs` after the models are pulled.
+
+Pull the models on the host before the first question:
+
+```bash
+ollama pull llama3.2
+ollama pull nomic-embed-text
+```
+
+To run Ollama in Compose instead: `docker compose --profile ollama up -d`, set `OLLAMA_BASE_URL=http://ollama:11434` in `.env`, and pull the same two models inside that container (`docker compose exec ollama ollama pull llama3.2`). Ports are bound to `127.0.0.1`. The backend image checks `GET /api/v1/health`.
+
+Development without containers for the apps is `npm run db:up`, which starts only PostgreSQL.
+
+## Evaluation
+
+`npm run eval:rag` asks the ground-truth questions in `data/eval/ground-truth.json` through retrieval and the agent, as the team each question names. It writes nothing unless you pass `--report` and `--json`. The last full run is [`docs/evaluation-report.md`](docs/evaluation-report.md) (2026-12-08, `llama3.2`, `nomic-embed-text`, 11 documents, 47 questions):
+
+| Check | Result of that run |
+| --- | --- |
+| Retrieval accuracy@5 | 100.0% |
+| Retrieval accuracy@1 | 88.6% |
+| Answer accuracy | 20/35 (57.1%) |
+| Citation validity, among answers that cited anything | 21/21 |
+| Restricted questions refused | 8/8 |
+| Restricted sections, citations or facts returned | 0 |
+| Direct reads of a restricted section | 0 of 5 |
+
+That run is older than the one citation-repair turn, so answer accuracy can differ if you run it again. Authorization did not leak. Do not treat the percentages as a benchmark: one question moves a figure by about 2.9 points, and a repeat run can change individual answers.
+
 ## Scripts (run from the repository root)
 
 | Script                              | Purpose                                            |
@@ -164,7 +263,10 @@ The Claude Desktop configuration, the execution flow, the tool reference, the se
 | `npm run docs:generate`             | Regenerate the sample documents (rarely needed)    |
 | `npm run retrieval:eval`            | Measure retrieval quality and authorization on the labelled questions |
 | `npm run agent:eval`                | Ask the labelled questions through the real agent and score the answers |
+| `npm run eval:rag`                  | Score retrieval and answers against `data/eval/ground-truth.json` |
 | `npm run agent:diagram`             | Regenerate `docs/agent-graph.md` from the compiled graph |
+| `npm run test:frontend`             | Frontend unit tests (Vitest, jsdom) |
+| `npm run test:e2e`                  | Playwright against the app and a backend on port 4311 |
 | `npm run test:live -w backend`      | End-to-end ingestion, retrieval, agent and MCP server with real Ollama (set `RUN_LIVE_OLLAMA_TESTS=1` first) |
 
 ## Health endpoints

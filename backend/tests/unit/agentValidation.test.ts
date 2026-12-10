@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { renderAgentDiagram } from '../../src/modules/agent/agent.diagram.js';
+import { renderAgentDiagram, renderAgentGraphSvg } from '../../src/modules/agent/agent.diagram.js';
 import { evaluateAgentAnswer, summarizeAgent } from '../../src/modules/agent/agent.evaluation.js';
 import { answerJsonSchema, renderContext } from '../../src/modules/agent/agent.prompts.js';
 import {
@@ -372,7 +372,9 @@ describe('agent evaluation scoring', () => {
 describe('agent diagram', () => {
   it('docs/agent-graph.md matches the compiled graph (run `npm run agent:diagram` to refresh)', async () => {
     const file = fileURLToPath(new URL('../../../docs/agent-graph.md', import.meta.url));
+    const picture = fileURLToPath(new URL('../../../docs/agent-graph.svg', import.meta.url));
     expect((await readFile(file, 'utf8')).replace(/\r\n/g, '\n')).toBe(await renderAgentDiagram());
+    expect((await readFile(picture, 'utf8')).replace(/\r\n/g, '\n')).toBe(renderAgentGraphSvg());
   });
 
   it('contains every required node', async () => {

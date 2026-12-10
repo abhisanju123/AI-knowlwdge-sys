@@ -1,12 +1,14 @@
 # Agent graph
 
-Generated from the compiled LangGraph by `npm run agent:diagram`. Do not edit by hand:
+Generated from the compiled LangGraph by `npm run agent:diagram`. Do not edit the diagram by hand:
 a test fails when this file differs from the code.
+
+![Agent graph](agent-graph.svg)
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 graph TD;
-	__start__([<p>__start__</p>]):::first
+	__start__([__start__]):::first
 	receive_question(receive_question)
 	route_question(route_question)
 	search_knowledge(search_knowledge)
@@ -17,7 +19,7 @@ graph TD;
 	validate_citations(validate_citations)
 	refuse(refuse)
 	final_response(final_response)
-	__end__([<p>__end__</p>]):::last
+	__end__([__end__]):::last
 	__start__ --> receive_question;
 	final_response --> __end__;
 	generate_answer --> validate_citations;
@@ -25,17 +27,17 @@ graph TD;
 	refuse --> final_response;
 	search_again --> check_content;
 	search_knowledge --> check_content;
-	route_question -. &nbsp;searchable&nbsp; .-> search_knowledge;
-	route_question -. &nbsp;not_a_question&nbsp; .-> refuse;
-	check_content -. &nbsp;sufficient&nbsp; .-> generate_answer;
-	check_content -. &nbsp;insufficient_rewrite_once&nbsp; .-> rewrite_query;
-	check_content -. &nbsp;weak_after_rewrite&nbsp; .-> generate_answer;
-	check_content -. &nbsp;nothing_found&nbsp; .-> refuse;
-	rewrite_query -. &nbsp;rewritten&nbsp; .-> search_again;
-	rewrite_query -. &nbsp;unchanged&nbsp; .-> check_content;
-	validate_citations -. &nbsp;valid&nbsp; .-> final_response;
-	validate_citations -. &nbsp;invalid&nbsp; .-> refuse;
-	classDef default fill:#f2f0ff,line-height:1.2;
+	route_question -.  searchable  .-> search_knowledge;
+	route_question -.  not_a_question  .-> refuse;
+	check_content -.  sufficient  .-> generate_answer;
+	check_content -.  insufficient_rewrite_once  .-> rewrite_query;
+	check_content -.  weak_after_rewrite  .-> generate_answer;
+	check_content -.  nothing_found  .-> refuse;
+	rewrite_query -.  rewritten  .-> search_again;
+	rewrite_query -.  unchanged  .-> check_content;
+	validate_citations -.  valid  .-> final_response;
+	validate_citations -.  invalid  .-> refuse;
+	classDef default fill:#f2f0ff;
 	classDef first fill-opacity:0;
 	classDef last fill:#bfb6fc;
 ```
